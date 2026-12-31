@@ -96,6 +96,16 @@ Add `--limit 20` to scripts 02 and 03 for a quick test. Table 3 also needs a pro
 | `06_analyze.py` | Tables 3 and 4 |
 | `pilot_boolq_bn.ipynb`, `pilot_data/` | Pilot notebook and its outputs |
 | `manifest.json` | Frozen dataset ids, splits, sizes and seed |
+| `tests/` | Offline unit tests, and a check of live data and scores against the pilot |
+
+## Tests
+
+```bash
+pip install pytest
+python3 -m pytest tests
+```
+
+Every pull request also downloads the benchmarks, scores 20 BoolQ-bn items with the pilot model and compares them with `pilot_data/`.
 
 ## Contributing
 
