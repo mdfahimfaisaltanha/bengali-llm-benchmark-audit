@@ -1,0 +1,35 @@
+name: Tests
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: python3 -m pytest tests
+
+  pilot:
+    # Downloads every benchmark and scores 20 BoolQ-bn items with the pilot model, on CPU.
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers accelerate datasets pandas
+      - run: python3 01_download_data.py
+      - run: python3 02_min_k_prob.py --model Qwen/Qwen2.5-1.5B-Instruct --bench data/boolq_bn --limit 20
+      - run: python3 tests/check_pilot.py
