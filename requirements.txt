@@ -1,0 +1,8 @@
+torch
+transformers
+accelerate
+datasets
+pandas
+scipy
+lm_eval        # 05_run_eval.sh
+# bitsandbytes  # only for --load-4bit
